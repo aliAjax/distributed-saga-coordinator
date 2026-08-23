@@ -1,0 +1,10 @@
+openapi: 3.0.3
+info: {title: Saga Coordinator API, version: v1}
+paths:
+  /healthz: {get: {responses: {'200': {description: healthy}}}}
+  /api/v1/definitions: {get: {responses: {'200': {description: list}}}, post: {responses: {'201': {description: created}}}}
+  /api/v1/definitions/{id}/validate: {post: {responses: {'200': {description: validation}}}}
+  /api/v1/definitions/{id}/publish: {post: {responses: {'200': {description: published}}}}
+  /api/v1/executions: {get: {responses: {'200': {description: list}}}, post: {responses: {'201': {description: started}}}}
+  /api/v1/executions/{id}: {get: {responses: {'200': {description: execution}}}}
+  /api/v1/executions/{id}/timeline: {get: {responses: {'200': {description: timeline}}}}

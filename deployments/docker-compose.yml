@@ -1,0 +1,4 @@
+services:
+  saga-coordinator:
+    build: ..
+    ports: ["8090:8090"]
