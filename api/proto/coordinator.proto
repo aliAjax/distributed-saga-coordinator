@@ -1,0 +1,10 @@
+syntax = "proto3";
+package saga.coordinator.v1;
+option go_package = "example.com/saga-coordinator/pkg/api";
+service Coordinator { rpc Start(StartRequest) returns (Execution); rpc Reconcile(ReconcileRequest) returns (Execution); }
+service Participant { rpc Callback(CallbackRequest) returns (CallbackResponse); }
+message StartRequest { string definition_id = 1; string idempotency_key = 2; }
+message ReconcileRequest { string execution_id = 1; }
+message CallbackRequest { string execution_id = 1; string step_id = 2; bool success = 3; }
+message CallbackResponse { bool accepted = 1; string reason = 2; }
+message Execution { string id = 1; string status = 2; uint64 fence = 3; }
