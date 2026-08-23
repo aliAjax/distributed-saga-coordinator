@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: saga-coordinator}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: saga-coordinator}}
+  template:
+    metadata: {labels: {app: saga-coordinator}}
+    spec: {containers: [{name: saga-coordinator, image: saga-coordinator:local, ports: [{containerPort: 8090}]}]}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: saga-coordinator}
+spec: {selector: {app: saga-coordinator}, ports: [{port: 8090, targetPort: 8090}]}
